@@ -1,0 +1,120 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us | MedAssist AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6B4A35;
+        }
+
+        p {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #D6C5B3;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, .back {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        button:hover, .back:hover {
+            background: #593B29;
+        }
+
+        .message {
+            background: #EDE2D0;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Have questions or feedback?
+        We'd love to hear from you.
+    </p>
+
+    {% if success %}
+        <div class="message">
+            Your message has been submitted successfully!
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/contact">
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Subject</label>
+        <input type="text" name="subject" required>
+
+        <label>Your Message</label>
+        <textarea name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+```

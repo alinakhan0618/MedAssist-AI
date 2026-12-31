@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #FAF7F1;
+            color: #4A3426;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #EDE2D0;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(74, 52, 38, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #593B29;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #806A57;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #C9B69F;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            background: #FAF7F1;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #593B29;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        a {
+            color: #6B4A35;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>MedAssist AI</h1>
+        <p class="subtitle">Welcome back! Please log in.</p>
+
+        <form method="POST" action="/login">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+        <p style="text-align:center;">
+      <a href="/forgot-password" style="color:#6B4A35;">
+        Forgot Password?
+    </a>
+</p>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="/register">Create an account</a>
+        </p>
+<p style="text-align:center; margin-top:18px;">
+    <a href="/">Back to Home</a>
+</p>
+    </div>
+
+</body>
+</html>

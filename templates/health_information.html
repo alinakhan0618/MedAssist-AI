@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Information | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #6B4A35;
+        }
+
+        a {
+            color: #6B4A35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: 32px;
+        }
+
+        .intro p {
+            color: #80664F;
+            line-height: 1.6;
+        }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #E5D7C5;
+            box-shadow: 0 4px 12px rgba(80, 55, 35, 0.07);
+        }
+
+        .card h2 {
+            color: #6B4A35;
+            font-size: 21px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #725B48;
+        }
+
+        .note {
+            margin-top: 30px;
+            padding: 18px;
+            background: #EDE2D0;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #80664F;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MedAssist AI</h2>
+   <div>
+    <a href="/" style="margin-right:20px;">Home</a>
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>Health Information</h1>
+        <p>
+            Explore simple health and wellness information
+            to support a healthier lifestyle.
+        </p>
+    </div>
+
+    <div class="health-grid">
+
+        <div class="card">
+            <h2>🥗 Healthy Eating</h2>
+            <p>
+                Eat a balanced variety of fruits, vegetables,
+                whole grains and protein-rich foods.
+                Maintain regular meals and limit excessive
+                processed foods.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>😴 Healthy Sleep</h2>
+            <p>
+                Maintain a regular sleep schedule.
+                Reduce screen time before bedtime and
+                create a quiet, comfortable sleeping
+                environment.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🏃 Exercise & Fitness</h2>
+            <p>
+                Stay physically active through walking,
+                cycling, stretching or other suitable
+                exercises. Start gradually and remain
+                consistent.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🧘 Stress Management</h2>
+            <p>
+                Take regular breaks, practise relaxation
+                techniques, stay connected with loved ones
+                and make time for activities you enjoy.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>💧 Hydration</h2>
+            <p>
+                Drink water regularly throughout the day.
+                Your hydration needs may vary depending
+                on activity, weather and individual needs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🩺 Preventive Care</h2>
+            <p>
+                Attend appropriate health check-ups,
+                follow recommended vaccinations and
+                consult healthcare professionals when
+                you have health concerns.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong> This page provides general
+        educational health information. It does not replace
+        professional medical advice, diagnosis or treatment.
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MedAssist AI | Your Health, Our Intelligence.
+</footer>
+
+</body>
+</html>

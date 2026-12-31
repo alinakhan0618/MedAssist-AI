@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAssist AI | Your Health Companion</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #FAF7F1;
+            color: #4A3426;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #EDE2D0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6B4A35;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6B4A35;
+            margin-left: 25px;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            background: #6B4A35;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 25px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            color: #593B29;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #A17B59;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #806A57;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: #6B4A35;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero-card {
+            background: #EDE2D0;
+            padding: 55px 35px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .hero-card .symbol {
+            font-size: 85px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h2 {
+            color: #6B4A35;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .features {
+            padding: 60px 8%;
+            background: #EDE2D0;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            color: #593B29;
+            margin-bottom: 35px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: #FAF7F1;
+            padding: 30px 20px;
+            border-radius: 18px;
+        }
+
+        .feature h3 {
+            color: #6B4A35;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #806A57;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #6B4A35;
+            color: #FAF7F1;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">MedAssist AI</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+           <a href="/login">Login</a>
+           <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>Your Health,<br>
+                Our <span>Intelligence.</span>
+            </h1>
+
+            <p>
+                Welcome to MedAssist AI, your intelligent
+                healthcare companion. Explore health
+                information, understand symptoms and
+                take informed steps towards better health.
+            </p>
+
+           <a href="/register" class="main-btn">
+    Get Started
+</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="symbol">✚</div>
+            <h2>MedAssist AI</h2>
+            <p>
+                Smart technology for a healthier tomorrow.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <h2>What We Offer</h2>
+
+        <div class="feature-container">
+
+            <div class="feature">
+                <h3>Health Assistant</h3>
+                <p>
+                    Explore general health information
+                    through an intelligent assistant.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Symptom Guidance</h3>
+                <p>
+                    Understand common symptoms and
+                    learn when to seek medical care.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Health Records</h3>
+                <p>
+                    Organise your personal health
+                    information securely.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer id="about">
+        <p>© 2026 MedAssist AI | Your Health Companion</p>
+        <p>Health information is not a substitute for professional medical advice.</p>
+    </footer>
+
+</body>
+</html>

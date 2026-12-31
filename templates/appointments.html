@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+            margin: 0;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #6B4A35;
+            margin: 0;
+        }
+
+        header a {
+            color: #593B29;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6B4A35;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #D6C5B3;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-top: 22px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #593B29;
+        }
+
+        .message {
+            background: #EDE2D0;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MedAssist AI</h2>
+
+    <div>
+        <a href="/" style="margin-right:20px;">Home</a>
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2>Book an Appointment</h2>
+
+    {% if success %}
+        <div class="message">
+            Your appointment has been booked successfully!
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/appointments">
+
+        <label for="doctor_name">Doctor's Name</label>
+        <input type="text" id="doctor_name"
+               name="doctor_name" required>
+
+        <label for="appointment_date">Appointment Date</label>
+        <input type="date" id="appointment_date"
+               name="appointment_date" required>
+
+        <label for="appointment_time">Appointment Time</label>
+        <input type="time" id="appointment_time"
+               name="appointment_time" required>
+
+        <label for="reason">Reason for Appointment</label>
+        <textarea id="reason" name="reason" rows="4"
+                  placeholder="Enter your reason"></textarea>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+</div>
+
+<script>
+    const dateInput = document.getElementById('appointment_date');
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    dateInput.min = `${year}-${month}-${day}`;
+</script>
+
+</body>
+</html>

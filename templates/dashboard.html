@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #FAF7F1;
+            color: #4A3426;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6B4A35;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6B4A35;
+            margin-left: 20px;
+            font-weight: 600;
+        }
+
+        .logout {
+            background: #6B4A35;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        .welcome {
+            padding: 55px 8% 30px;
+        }
+
+        .welcome h1 {
+            color: #593B29;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #806A57;
+            font-size: 17px;
+        }
+
+        .dashboard {
+            padding: 20px 8% 70px;
+        }
+
+        .dashboard h2 {
+            color: #593B29;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #EDE2D0;
+            padding: 30px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 52, 38, 0.12);
+        }
+
+        .card .symbol {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #6B4A35;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #806A57;
+            line-height: 1.6;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #6B4A35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #6B4A35;
+            color: #FAF7F1;
+        }
+
+        @media (max-width: 650px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MedAssist AI</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="/logout" class="logout">Logout</a>
+        <a href="/profile">My Profile</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/contact">Contact Us</a>
+    </nav>
+</header>
+
+<section class="welcome">
+    <h1>Welcome, {{ name }}! 🤎</h1>
+    <p>Your personal healthcare companion is here to assist you.</p>
+</section>
+
+<section class="dashboard" id="services">
+
+    <h2>Your Health Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🤖</div>
+            <h3>AI Health Assistant</h3>
+            <p>Explore general health information with your AI-powered assistant.</p>
+            <a href="/health-assistant">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🩺</div>
+            <h3>Symptom Checker</h3>
+            <p>Learn about common symptoms and understand when to seek medical care.</p>
+            <a href="/symptom-checker">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📚</div>
+            <h3>Health Information</h3>
+            <p>Learn about health, wellness and preventive care.</p>
+            <a href="/health-information">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📋</div>
+            <h3>My Health Records</h3>
+            <p>Access your personal health information in one place.</p>
+            <a href="/health-records">Explore</a>
+        </div>
+<div class="card">
+    <div class="symbol">📅</div>
+    <h3>My Appointments</h3>
+    <p>Book and manage your doctor appointments.</p>
+    <a href="/appointments">Explore</a>
+</div>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 MedAssist AI</p>
+    <p>Health information is not a substitute for professional medical advice.</p>
+</footer>
+
+</body>
+</html>

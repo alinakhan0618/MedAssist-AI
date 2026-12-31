@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Health Records | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #6B4A35;
+        }
+
+        a {
+            color: #6B4A35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #80664F;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E5D7C5;
+            box-shadow: 0 4px 12px rgba(80, 55, 35, 0.07);
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D8C6B1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: #FFFEFC;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #593B29;
+        }
+
+        .note {
+            margin-top: 22px;
+            padding: 15px;
+            background: #EDE2D0;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #80664F;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MedAssist AI</h2>
+  <div>
+    <a href="/" style="margin-right:20px;">Home</a>
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+</header>
+
+<div class="container">
+
+    <h1>My Health Records</h1>
+
+    <p class="intro">
+        Keep your basic health information organised
+        in one place.
+    </p>
+
+    <div class="form-card">
+        {% if success %}
+    <div style="background:#EDE2D0; color:#593B29;
+                padding:15px; border-radius:8px;
+                margin-bottom:20px; text-align:center;">
+        Your health records have been saved successfully!
+    </div>
+{% endif %}
+
+       <form id="healthForm" method="POST" action="/health-records">
+
+            <label for="blood_group">Blood Group</label>
+            <select id="blood_group" name="blood_group">
+                <option value="">Select your blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>Unknown</option>
+            </select>
+
+            <label for="allergies">Allergies</label>
+            <textarea id="allergies" name="allergies"
+                placeholder="Enter any known allergies"></textarea>
+
+            <label for="conditions">Existing Medical Conditions</label>
+            <textarea id="conditions" name="conditions"
+                placeholder="Enter any existing medical conditions"></textarea>
+
+            <label for="medications">Current Medications</label>
+            <textarea id="medications" name="medications"
+                placeholder="Enter medicines you currently take"></textarea>
+
+            <label for="notes">Additional Health Notes</label>
+            <textarea id="notes" name="notes"
+                placeholder="Enter any additional information"></textarea>
+
+            <button type="submit">Save Health Records</button>
+
+        </form>
+
+        <div class="note">
+            <strong>Privacy reminder:</strong>
+            Enter only information you are comfortable storing.
+            This project is a demonstration and should not be
+            used to store real medical records.
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MedAssist AI | Your Health, Our Intelligence.
+</footer>
+
+
+</body>
+</html>

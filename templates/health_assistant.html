@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Assistant | MedAssist AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #6B4A35;
+        }
+
+        header a {
+            color: #593B29;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .chat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 12px 0;
+            max-width: 80%;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .bot {
+            background: #F5EFE6;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #6B4A35;
+            color: white;
+            margin-left: auto;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #CBB69E;
+            border-radius: 9px;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        button {
+            padding: 13px 20px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #593B29;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .clear {
+            background: #A17B59;
+            margin-top: 15px;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 15px;
+            background: #EDE2D0;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .input-area {
+                flex-wrap: wrap;
+            }
+
+            .input-area input {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MedAssist AI</h2>
+    <a href="/dashboard">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>AI Health Assistant</h1>
+    <p style="margin: 12px 0 20px;">
+        Your health information companion for general guidance.
+    </p>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            Hello! Welcome to MedAssist AI.
+            How can I help you today?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="question"
+            placeholder="Ask your health question..."
+            maxlength="2000"
+        >
+
+        <button id="sendButton" onclick="askAssistant()">
+            Send
+        </button>
+    </div>
+
+    <button class="clear" onclick="clearChat()">
+        Clear Chat
+    </button>
+
+    <div class="notice">
+        <strong>Medical Disclaimer:</strong>
+        This demo chatbot provides general educational information only.
+        It does not diagnose conditions or prescribe medication.
+        Consult a qualified healthcare professional for medical advice.
+        For emergencies, seek immediate medical care.
+    </div>
+
+</div>
+
+<script>
+
+async function askAssistant() {
+
+    const questionInput = document.getElementById('question');
+    const chatBox = document.getElementById('chatBox');
+    const sendButton = document.getElementById('sendButton');
+
+    const question = questionInput.value.trim();
+
+    if (!question) {
+        alert('Please enter a question.');
+        return;
+    }
+
+    const userMessage = document.createElement('div');
+    userMessage.className = 'message user';
+    userMessage.textContent = question;
+    chatBox.appendChild(userMessage);
+
+    questionInput.value = '';
+    sendButton.disabled = true;
+
+    const typingMessage = document.createElement('div');
+    typingMessage.className = 'message bot';
+    typingMessage.textContent = 'MedAssist AI is typing...';
+    chatBox.appendChild(typingMessage);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+
+        const response = await fetch('/ask', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ question: question })
+        });
+
+        const data = await response.json();
+
+        typingMessage.textContent = data.answer || 'Sorry, something went wrong.';
+
+    } catch (error) {
+
+        typingMessage.textContent =
+            'Unable to connect. Please try again.';
+
+    } finally {
+
+        sendButton.disabled = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+        questionInput.focus();
+
+    }
+}
+
+function clearChat() {
+
+    const chatBox = document.getElementById('chatBox');
+
+    chatBox.innerHTML = `
+        <div class="message bot">
+            Hello! Welcome to MedAssist AI.
+            How can I help you today?
+        </div>
+    `;
+}
+
+document.getElementById('question').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        askAssistant();
+    }
+});
+
+</script>
+
+</body>
+</html>

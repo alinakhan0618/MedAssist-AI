@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker | MedAssist AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FAF7F1;
+            color: #593B29;
+        }
+
+        header {
+            background: #EDE2D0;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #6B4A35;
+        }
+
+        header a {
+            color: #593B29;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CBB69E;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #6B4A35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #593B29;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 18px;
+            background: #F5EFE6;
+            border-radius: 10px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 15px;
+            background: #EDE2D0;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MedAssist AI</h2>
+    <a href="/dashboard">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Symptom Checker</h1>
+
+    <p>
+        Enter your symptoms to receive general health information
+        and guidance.
+    </p>
+
+    <label for="symptoms">Describe your symptoms</label>
+
+    <textarea id="symptoms"
+        placeholder="Example: I have a headache and feel tired..."></textarea>
+
+    <label for="duration">How long have you experienced them?</label>
+
+    <select id="duration">
+        <option value="">Select duration</option>
+        <option>Less than one day</option>
+        <option>1–3 days</option>
+        <option>4–7 days</option>
+        <option>More than a week</option>
+    </select>
+
+    <label for="severity">How severe are your symptoms?</label>
+
+    <select id="severity">
+        <option value="">Select severity</option>
+        <option>Mild</option>
+        <option>Moderate</option>
+        <option>Severe</option>
+    </select>
+
+    <button type="button" onclick="checkSymptoms()">
+        Get Guidance
+    </button>
+
+    <button type="button" onclick="clearForm()"
+        style="background:#A17B59; margin-left:10px;">
+        Clear Form
+    </button>
+
+    <div class="result" id="result"></div>
+
+    <div class="notice">
+        <strong>Medical Disclaimer:</strong>
+        This tool provides general educational information only.
+        It does not diagnose diseases or replace professional medical advice.
+        For severe or emergency symptoms, seek immediate medical care.
+    </div>
+
+</div>
+
+<script>
+
+function checkSymptoms() {
+
+    const symptoms = document.getElementById('symptoms').value.trim();
+    const duration = document.getElementById('duration').value;
+    const severity = document.getElementById('severity').value;
+    const result = document.getElementById('result');
+
+    if (!symptoms || !duration || !severity) {
+        alert('Please complete all fields.');
+        return;
+    }
+
+    result.style.display = 'block';
+
+    if (severity === 'Severe') {
+
+        result.textContent =
+            'Your selected severity is severe. Please seek prompt medical assessment. If you have emergency warning signs, contact emergency services immediately.';
+
+    } else {
+
+        result.textContent =
+            'Thank you for sharing your symptoms.\n\n' +
+            'Duration: ' + duration + '\n' +
+            'Severity: ' + severity + '\n\n' +
+            'Symptoms can have different causes. Monitor how you feel and consult a qualified healthcare professional if symptoms persist, worsen or concern you.';
+
+    }
+}
+
+
+function clearForm() {
+
+    document.getElementById('symptoms').value = '';
+    document.getElementById('duration').value = '';
+    document.getElementById('severity').value = '';
+
+    const result = document.getElementById('result');
+
+    result.style.display = 'none';
+    result.textContent = '';
+
+}
+
+</script>
+
+</body>
+</html>
